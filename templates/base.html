@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Страховое Агентство{% endblock %}</title>
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+    <header>
+        <h1>🛡️ Страховое Агентство "Надежность"</h1>
+        {% if user %}
+            <p>Добро пожаловать, <strong>{{ user.first_name or user.email }}</strong> 
+               ({{ user.role_name }}) | 
+               <a href="/dashboard">Главная</a> | 
+               <a href="/policies">Полисы</a> | 
+               <a href="/products">Продукты</a> | 
+               <a href="/claims">Страховые случаи</a> | 
+               <a href="/logout">Выход</a></p>
+        {% else %}
+            <p><a href="/">Вход</a> | <a href="/register">Регистрация</a></p>
+        {% endif %}
+    </header>
+    <div style="max-width: 1200px; margin: 0 auto; padding: 20px;">
+        {% block content %}{% endblock %}
+    </div>
+</body>
+</html>

@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+{% block title %}{% if is_claim %}{% if claim %}Обработать страховой случай{% else %}Создать заявку на страховой случай{% endif %}{% else %}Создать трек{% endif %}{% endblock %}
+{% block content %}
+<h2>{% if is_claim %}{% if claim %}Обработать страховой случай{% else %}Создать заявку на страховой случай{% endif %}{% else %}Создать трек{% endif %}</h2>
+
+{% if is_claim and not claim %}
+<div style="background-color: #e7f3ff; border-left: 4px solid #2196F3; padding: 15px; margin-bottom: 20px;">
+    <p><strong>Информация:</strong> Заполните форму для подачи заявки на страховой случай. После подачи заявка будет отправлена агенту на рассмотрение.</p>
+</div>
+{% endif %}
+
+<form method="post" action="{% if is_claim %}{% if claim %}/claims/update/{{ claim.id }}{% else %}/claims/create{% endif %}{% else %}/tracks/create{% endif %}" style="max-width: 600px;">
+    {% if is_claim %}
+    <div style="margin-bottom: 15px;">
+        <label style="display: block; margin-bottom: 5px; font-weight: bold;">Выберите полис:</label>
+        <select name="policy_id" required style="width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px;">
+            {% for p in policies %}
+            <option value="{{ p.id }}" {% if claim and claim.policy_id == p.id %}selected{% endif %}>{{ p.policy_number }}</option>
+            {% endfor %}
+        </select>
+        {% if policies|length == 0 %}
+        <p style="color: red; margin-top: 5px;">У вас нет активных полисов для подачи заявки.</p>
+        {% endif %}
+    </div>
+    
+    <div style="margin-bottom: 15px;">
+        <label style="display: block; margin-bottom: 5px; font-weight: bold;">Дата происшествия:</label>
+        <input type="date" name="incident_date" value="{% if claim %}{{ claim.incident_date }}{% endif %}" required style="width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px;">
+    </div>
+    
+    <div style="margin-bottom: 15px;">
+        <label style="display: block; margin-bottom: 5px; font-weight: bold;">Описание происшествия:</label>
+        <textarea name="description" rows="5" required style="width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px;">{% if claim %}{{ claim.description }}{% endif %}</textarea>
+        <small style="color: #666;">Опишите подробно, что произошло</small>
+    </div>
+    
+    <div style="margin-bottom: 15px;">
+        <label style="display: block; margin-bottom: 5px; font-weight: bold;">Заявленная сумма компенсации (руб.):</label>
+        <input type="number" name="claimed_amount" step="0.01" min="0" value="{% if claim %}{{ claim.claimed_amount }}{% endif %}" required style="width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px;">
+    </div>
+    {% if claim %}
+    <div style="margin-bottom: 15px; padding: 15px; background-color: #f0f0f0; border-radius: 4px;">
+        <h3 style="margin-top: 0;">Обработка заявки (только для агента/админа)</h3>
+        
+        <div style="margin-bottom: 15px;">
+            <label style="display: block; margin-bottom: 5px; font-weight: bold;">Одобренная сумма (руб.):</label>
+            <input type="number" name="approved_amount" step="0.01" min="0" value="{% if claim.approved_amount %}{{ claim.approved_amount }}{% endif %}" style="width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px;">
+            <small style="color: #666;">Укажите сумму, которую одобряете к выплате</small>
+        </div>
+        
+        <div style="margin-bottom: 15px;">
+            <label style="display: block; margin-bottom: 5px; font-weight: bold;">Статус заявки:</label>
+            <select name="status" required style="width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px;">
+                <option value="new" {% if claim.status == 'new' %}selected{% endif %}>Новая (на рассмотрении)</option>
+                <option value="approved" {% if claim.status == 'approved' %}selected{% endif %}>Одобрена</option>
+                <option value="rejected" {% if claim.status == 'rejected' %}selected{% endif %}>Отклонена</option>
+                <option value="paid" {% if claim.status == 'paid' %}selected{% endif %}>Оплачена</option>
+            </select>
+        </div>
+    </div>
+    {% endif %}
+    {% else %}
+    <label>Название трека:</label><br>
+    <input type="text" name="title" required><br><br>
+    
+    <label>Жанр:</label><br>
+    <select name="genre_id" required>
+        {% for g in genres %}
+        <option value="{{ g.genre_id }}">{{ g.name }}</option>
+        {% endfor %}
+    </select><br><br>
+    
+    <label>Длительность (секунды):</label><br>
+    <input type="number" name="duration" min="1" required><br><br>
+    
+    <label>Бронирование:</label><br>
+    <select name="booking_id" required>
+        {% for b in available_bookings %}
+        <option value="{{ b.booking_id }}">
+            {{ b.studio_name }} - {{ b.start_time }}
+        </option>
+        {% endfor %}
+    </select><br><br>
+    {% endif %}
+    <div style="margin-top: 20px;">
+        <button type="submit" style="padding: 10px 20px; background-color: #4CAF50; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 16px;">
+            {% if is_claim %}{% if claim %}Сохранить изменения{% else %}Подать заявку{% endif %}{% else %}Создать трек{% endif %}
+        </button>
+        <a href="{% if is_claim %}/claims{% else %}/tracks{% endif %}" style="margin-left: 10px; padding: 10px 20px; background-color: #6c757d; color: white; text-decoration: none; border-radius: 4px; display: inline-block;">Отмена</a>
+    </div>
+</form>
+{% endblock %}

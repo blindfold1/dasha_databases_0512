@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}{% if is_policy %}{% if policy %}Редактировать полис{% else %}Создать полис{% endif %}{% else %}Создать бронирование{% endif %}{% endblock %}
+{% block content %}
+<h2>{% if is_policy %}{% if policy %}Редактировать страховой полис{% else %}Создать страховой полис{% endif %}{% else %}Создать бронирование{% endif %}</h2>
+<form method="post" action="{% if is_policy %}{% if policy %}/policies/update/{{ policy.id }}{% else %}/policies/create{% endif %}{% else %}/bookings/create{% endif %}">
+    {% if is_policy %}
+    <label>Клиент:
+        <select name="client_id" required>
+            {% for c in clients %}
+            <option value="{{ c.id }}" {% if policy and policy.client_id == c.id %}selected{% endif %}>{{ c.first_name }} {{ c.last_name }}</option>
+            {% endfor %}
+        </select>
+    </label><br>
+    <label>Страховой продукт:
+        <select name="product_id" required>
+            {% for p in products %}
+            <option value="{{ p.id }}" {% if policy and policy.product_id == p.id %}selected{% endif %}>{{ p.name }} ({{ p.base_price }} руб.)</option>
+            {% endfor %}
+        </select>
+    </label><br>
+    <label>Дата начала: <input type="date" name="start_date" value="{% if policy %}{{ policy.start_date }}{% endif %}" required></label><br>
+    <label>Дата окончания: <input type="date" name="end_date" value="{% if policy %}{{ policy.end_date }}{% endif %}"></label><br>
+    <label>Страховая премия: <input type="number" name="premium_amount" step="0.01" min="0" value="{% if policy %}{{ policy.premium_amount }}{% endif %}" required></label><br>
+    {% if policy %}
+    <label>Статус:
+        <select name="status" required>
+            <option value="active" {% if policy.status == 'active' %}selected{% endif %}>Активен</option>
+            <option value="expired" {% if policy.status == 'expired' %}selected{% endif %}>Истек</option>
+            <option value="cancelled" {% if policy.status == 'cancelled' %}selected{% endif %}>Отменен</option>
+        </select>
+    </label><br>
+    {% endif %}
+    {% else %}
+    <label>Студия:
+        <select name="studio_id" required>
+            {% for s in studios %}
+            <option value="{{ s.studio_id }}">{{ s.name }} (до {{ s.capacity }} человек)</option>
+            {% endfor %}
+        </select>
+    </label><br>
+    <label>Начало: <input type="datetime-local" name="start_time" required></label><br>
+    <label>Окончание: <input type="datetime-local" name="end_time" required></label><br>
+    <label>Оборудование (можно выбрать несколько, удерживайте Ctrl):
+        <select name="equipment_ids" multiple size="5">
+            {% for eq in equipment %}
+            <option value="{{ eq.equipment_id }}">{{ eq.name }} ({{ eq.type }})</option>
+            {% endfor %}
+        </select>
+    </label><br>
+    {% endif %}
+    <button type="submit">{% if is_policy %}{% if policy %}Сохранить изменения{% else %}Создать полис{% endif %}{% else %}Забронировать{% endif %}</button>
+</form>
+<a href="{% if is_policy %}/policies{% else %}/bookings{% endif %}">Назад</a>
+{% endblock %}

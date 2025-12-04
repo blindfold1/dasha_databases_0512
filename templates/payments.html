@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Платежи{% endblock %}
+{% block content %}
+<h2>Платежи</h2>
+<table border="1" style="width: 100%; border-collapse: collapse;">
+    <tr>
+        <th>ID платежа</th>
+        {% if user.role_id != 3 %}<th>Пользователь</th>{% endif %}
+        <th>Студия</th>
+        <th>Период бронирования</th>
+        <th>Сумма</th>
+        <th>Дата платежа</th>
+    </tr>
+    {% for p in payments %}
+    <tr>
+        <td>{{ p.payment_id }}</td>
+        {% if user.role_id != 3 %}
+        <td>{{ p.email }}</td>
+        {% endif %}
+        <td>{{ p.studio_name }}</td>
+        <td>{{ p.start_time }} - {{ p.end_time }}</td>
+        <td>{{ "%.2f"|format(p.amount) }} руб.</td>
+        <td>{{ p.payment_date }}</td>
+    </tr>
+    {% endfor %}
+</table>
+<a href="/dashboard">Назад</a>
+{% endblock %}

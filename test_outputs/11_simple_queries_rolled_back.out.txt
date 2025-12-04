@@ -1,0 +1,10 @@
+        email        |   role_name   
+---------------------+---------------
+ admin@studio.com    | Administrator
+ employee@studio.com | Employee
+ test@studio.com     | Client
+ logtest@studio.com  | Client
+ client2@studio.com  | Client
+ client1@studio.com  | Client
+(6 rows)
+

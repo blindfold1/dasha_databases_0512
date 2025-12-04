@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}{{ action }} {% if is_product %}продукт{% else %}студию{% endif %}{% endblock %}
+{% block content %}
+<h2>{{ action }} {% if is_product %}страховой продукт{% else %}студию{% endif %}</h2>
+<form method="post" action="{% if edit_studio %}/studios/update/{{ edit_studio.studio_id }}{% elif is_product %}/products/create{% else %}/studios/create{% endif %}">
+    {% if is_product %}
+    <label>Название: <input type="text" name="name" required></label><br>
+    <label>Описание: <textarea name="description"></textarea></label><br>
+    <label>Базовая цена: <input type="number" name="base_price" step="0.01" min="0" required></label><br>
+    <label>Описание покрытия: <textarea name="coverage_description"></textarea></label><br>
+    {% else %}
+    <label>Название: <input type="text" name="name" value="{{ edit_studio.name if edit_studio }}" required></label><br>
+    <label>Описание: <textarea name="description">{{ edit_studio.description if edit_studio }}</textarea></label><br>
+    <label>Вместимость: <input type="number" name="capacity" value="{{ edit_studio.capacity if edit_studio }}" min="1" required></label><br>
+    {% endif %}
+    <button type="submit">{{ action }}</button>
+</form>
+<a href="{% if is_product %}/products{% else %}/studios{% endif %}">Назад к списку</a>
+{% endblock %}

@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Журнал действий{% endblock %}
+{% block content %}
+<h2>Журнал действий</h2>
+<table border="1">
+    <tr>
+        <th>ID</th>
+        <th>Пользователь</th>
+        <th>Действие</th>
+        <th>Время</th>
+    </tr>
+    {% for log in logs %}
+    <tr>
+        <td>{{ log.log_id }}</td>
+        <td>{{ log.email }} ({{ log.first_name }} {{ log.last_name }})</td>
+        <td>{{ log.action }}</td>
+        <td>{{ log.action_time }}</td>
+    </tr>
+    {% endfor %}
+</table>
+<p>Показано последних 100 записей</p>
+{% endblock %}
+

@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}{{ action }} оборудование{% endblock %}
+{% block content %}
+<h2>{{ action }} оборудование</h2>
+<form method="post" action="{% if edit_eq %}/equipment/update/{{ edit_eq.equipment_id }}{% else %}/equipment/create{% endif %}">
+    <label>Название: <input type="text" name="name" value="{{ edit_eq.name if edit_eq }}" required></label><br>
+    <label>Тип: 
+        <select name="type" required>
+            <option value="Микрофон" {% if edit_eq and edit_eq.type == 'Микрофон' %}selected{% endif %}>Микрофон</option>
+            <option value="Инструмент" {% if edit_eq and edit_eq.type == 'Инструмент' %}selected{% endif %}>Инструмент</option>
+            <option value="Звуковая панель" {% if edit_eq and edit_eq.type == 'Звуковая панель' %}selected{% endif %}>Звуковая панель</option>
+            <option value="Другое" {% if edit_eq and edit_eq.type == 'Другое' %}selected{% endif %}>Другое</option>
+        </select>
+    </label><br>
+    <button type="submit">{{ action }}</button>
+</form>
+<a href="/equipment">Назад к списку</a>
+{% endblock %}
+

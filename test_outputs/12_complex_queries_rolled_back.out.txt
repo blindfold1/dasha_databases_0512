@@ -1,0 +1,56 @@
+       email        | first_name | last_name 
+--------------------+------------+-----------
+ client1@studio.com | Клиент     | Первый
+(1 row)
+
+ booking_id | email | studio_name | start_time | total_cost 
+------------+-------+-------------+------------+------------
+(0 rows)
+
+ booking1_id | booking2_id | studio_name | booking_date 
+-------------+-------------+-------------+--------------
+(0 rows)
+
+ studio_name | booking_count 
+-------------+---------------
+(0 rows)
+
+ user_id | email 
+---------+-------
+(0 rows)
+
+       email        | amount  |    payment_date     | running_total 
+--------------------+---------+---------------------+---------------
+ client1@studio.com | 5000.00 | 2025-09-14 09:00:00 |       5000.00
+ client2@studio.com | 3000.00 | 2025-09-15 13:00:00 |       3000.00
+(2 rows)
+
+  type   |        action_time         
+---------+----------------------------
+ Log     | 2025-09-15 13:30:00
+ Log     | 2025-09-13 08:00:00
+ Payment | 2025-09-15 13:00:00
+ Log     | 2025-09-14 09:30:00
+ Log     | 2025-11-10 13:17:47.929788
+ Payment | 2025-09-14 09:00:00
+ Log     | 2025-11-10 13:17:47.939147
+(7 rows)
+
+                        QUERY PLAN                        
+----------------------------------------------------------
+ Seq Scan on users  (cost=0.00..10.60 rows=60 width=1276)
+(1 row)
+
+                                                   QUERY PLAN                                                    
+-----------------------------------------------------------------------------------------------------------------
+ Hash Join  (cost=11.35..36.49 rows=377 width=520) (actual time=0.016..0.017 rows=2 loops=1)
+   Hash Cond: (b.user_id = u.user_id)
+   ->  Seq Scan on bookings b  (cost=0.00..24.12 rows=377 width=8) (actual time=0.005..0.006 rows=2 loops=1)
+         Filter: (total_cost > '2000'::numeric)
+   ->  Hash  (cost=10.60..10.60 rows=60 width=520) (actual time=0.007..0.007 rows=6 loops=1)
+         Buckets: 1024  Batches: 1  Memory Usage: 9kB
+         ->  Seq Scan on users u  (cost=0.00..10.60 rows=60 width=520) (actual time=0.004..0.004 rows=6 loops=1)
+ Planning Time: 0.062 ms
+ Execution Time: 0.026 ms
+(9 rows)
+

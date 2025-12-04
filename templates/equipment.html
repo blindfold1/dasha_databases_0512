@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}Оборудование{% endblock %}
+{% block content %}
+<h2>Оборудование</h2>
+<a href="/equipment/create">Добавить оборудование</a>
+
+<h3>Доступное оборудование</h3>
+<p>Запрос из simple_queries.sql (лабораторная работа 4)</p>
+<table border="1" style="width: 100%; border-collapse: collapse;">
+    <tr><th>ID</th><th>Название</th><th>Тип</th><th>Действия</th></tr>
+    {% for eq in available_equipment %}
+    <tr>
+        <td>{{ eq.equipment_id }}</td>
+        <td>{{ eq.name }}</td>
+        <td>{{ eq.type }}</td>
+        <td>
+            <a href="/equipment/edit/{{ eq.equipment_id }}">Редактировать</a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+
+<h3>Все оборудование (с статистикой использования)</h3>
+<table border="1" style="width: 100%; border-collapse: collapse;">
+    <tr>
+        <th>ID</th>
+        <th>Название</th>
+        <th>Тип</th>
+        <th>Доступно</th>
+        <th>Использований</th>
+        <th>Действия</th>
+    </tr>
+    {% for eq in equipment %}
+    <tr>
+        <td>{{ eq.equipment_id }}</td>
+        <td>{{ eq.name }}</td>
+        <td>{{ eq.type }}</td>
+        <td>
+            {% if eq.is_available %}
+            <span style="color: green;">✅ Да</span>
+            {% else %}
+            <span style="color: red;">❌ Нет</span>
+            {% endif %}
+        </td>
+        <td>{{ eq.usage_count or 0 }}</td>
+        <td>
+            <a href="/equipment/edit/{{ eq.equipment_id }}">Редактировать</a>
+            <form method="post" action="/equipment/delete/{{ eq.equipment_id }}" style="display:inline;">
+                <button type="submit">Удалить</button>
+            </form>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}

@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block title %}{% if is_claim %}Страховые случаи{% else %}Треки{% endif %}{% endblock %}
+{% block content %}
+<h2>{% if is_claim %}{% if user.role_id == 3 %}Мои заявки на страховые случаи{% else %}Страховые случаи (Claims){% endif %}{% else %}Треки{% endif %}</h2>
+
+{% if user.role_id == 3 %}
+<div style="margin-bottom: 20px;">
+    <a href="/claims/create" style="display: inline-block; padding: 10px 20px; background-color: #4CAF50; color: white; text-decoration: none; border-radius: 4px; font-weight: bold;">+ Создать новую заявку</a>
+</div>
+{% endif %}
+
+{% if is_claim %}
+{% if tracks|length == 0 %}
+<div style="padding: 20px; background-color: #f5f5f5; border-radius: 5px; text-align: center;">
+    <p>{% if user.role_id == 3 %}У вас пока нет заявок на страховые случаи.{% else %}Нет заявок на рассмотрение.{% endif %}</p>
+    {% if user.role_id == 3 %}
+    <a href="/claims/create" style="display: inline-block; margin-top: 10px; padding: 8px 15px; background-color: #4CAF50; color: white; text-decoration: none; border-radius: 4px;">Создать первую заявку</a>
+    {% endif %}
+</div>
+{% else %}
+<table border="1" style="width: 100%; border-collapse: collapse; margin-top: 20px;">
+    <thead style="background-color: #f0f0f0;">
+        <tr>
+            <th style="padding: 10px;">Дата заявки</th>
+            <th style="padding: 10px;">Дата происшествия</th>
+            <th style="padding: 10px;">Полис</th>
+            {% if user.role_id in [1, 2] %}
+            <th style="padding: 10px;">Клиент</th>
+            {% endif %}
+            <th style="padding: 10px;">Описание</th>
+            <th style="padding: 10px;">Заявленная сумма</th>
+            <th style="padding: 10px;">Одобренная сумма</th>
+            <th style="padding: 10px;">Статус</th>
+            {% if user.role_id in [1, 2] %}
+            <th style="padding: 10px;">Действия</th>
+            {% endif %}
+        </tr>
+    </thead>
+    <tbody>
+    {% for t in tracks %}
+    <tr style="{% if t.status == 'new' %}background-color: #fff3cd;{% elif t.status == 'approved' %}background-color: #d4edda;{% elif t.status == 'rejected' %}background-color: #f8d7da;{% endif %}">
+        <td style="padding: 10px;">{{ t.claim_date }}</td>
+        <td style="padding: 10px;">{{ t.incident_date }}</td>
+        <td style="padding: 10px;">{{ t.policy_number }}</td>
+        {% if user.role_id in [1, 2] %}
+        <td style="padding: 10px;">{{ t.client_name or 'N/A' }}</td>
+        {% endif %}
+        <td style="padding: 10px;">{{ t.description }}</td>
+        <td style="padding: 10px; font-weight: bold;">{{ t.claimed_amount }} руб.</td>
+        <td style="padding: 10px; {% if t.approved_amount %}font-weight: bold; color: #28a745;{% else %}color: #999;{% endif %}">
+            {% if t.approved_amount %}{{ t.approved_amount }} руб.{% else %}—{% endif %}
+        </td>
+        <td style="padding: 10px;">
+            {% if t.status == 'new' %}
+                <span style="background-color: #ffc107; color: #000; padding: 4px 8px; border-radius: 3px; font-size: 12px;">Новая</span>
+            {% elif t.status == 'approved' %}
+                <span style="background-color: #28a745; color: white; padding: 4px 8px; border-radius: 3px; font-size: 12px;">Одобрена</span>
+            {% elif t.status == 'rejected' %}
+                <span style="background-color: #dc3545; color: white; padding: 4px 8px; border-radius: 3px; font-size: 12px;">Отклонена</span>
+            {% elif t.status == 'paid' %}
+                <span style="background-color: #17a2b8; color: white; padding: 4px 8px; border-radius: 3px; font-size: 12px;">Оплачена</span>
+            {% else %}
+                <span style="background-color: #6c757d; color: white; padding: 4px 8px; border-radius: 3px; font-size: 12px;">{{ t.status }}</span>
+            {% endif %}
+        </td>
+        {% if user.role_id in [1, 2] %}
+        <td style="padding: 10px;">
+            <a href="/claims/edit/{{ t.id }}" style="padding: 5px 10px; background-color: #007bff; color: white; text-decoration: none; border-radius: 3px; font-size: 12px;">Обработать</a>
+        </td>
+        {% endif %}
+    </tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% endif %}
+{% else %}
+<p>Старый интерфейс треков скрыт.</p>
+{% endif %}
+{% endblock %}

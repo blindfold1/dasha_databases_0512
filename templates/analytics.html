@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block title %}Расширенная аналитика{% endblock %}
+{% block content %}
+<h2>Расширенная аналитика</h2>
+
+<h3>Пользователи Studio A с треками длительностью > 200 секунд</h3>
+<p>Запрос из complex_queries.sql (подзапрос)</p>
+<table border="1" style="width: 100%; border-collapse: collapse;">
+    <tr><th>Email</th><th>Имя</th><th>Фамилия</th></tr>
+    {% for u in studio_a_users %}
+    <tr>
+        <td>{{ u.email }}</td>
+        <td>{{ u.first_name or 'N/A' }}</td>
+        <td>{{ u.last_name or 'N/A' }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+<h3>Бронирования за последние 30 дней (стоимость >= 3000)</h3>
+<p>Запрос из complex_queries.sql (BETWEEN, IN, множественные условия)</p>
+<table border="1" style="width: 100%; border-collapse: collapse;">
+    <tr><th>ID</th><th>Пользователь</th><th>Студия</th><th>Начало</th><th>Стоимость</th></tr>
+    {% for b in recent_bookings %}
+    <tr>
+        <td>{{ b.booking_id }}</td>
+        <td>{{ b.email }}</td>
+        <td>{{ b.studio_name }}</td>
+        <td>{{ b.start_time }}</td>
+        <td>{{ "%.2f"|format(b.total_cost) }} руб.</td>
+    </tr>
+    {% endfor %}
+</table>
+
+<h3>Пары бронирований в одной студии в один день (SELF JOIN)</h3>
+<p>Используется представление v_same_day_studio_bookings из views.sql</p>
+<table border="1" style="width: 100%; border-collapse: collapse;">
+    <tr><th>Бронирование 1</th><th>Бронирование 2</th><th>Студия ID</th><th>Дата</th></tr>
+    {% for b in same_day_bookings %}
+    <tr>
+        <td>{{ b.booking1_id }}</td>
+        <td>{{ b.booking2_id }}</td>
+        <td>{{ b.studio_id }}</td>
+        <td>{{ b.booking_date }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+<h3>Ранжирование студий по средней стоимости (оконные функции)</h3>
+<p>Запрос из grouped_queries.sql (RANK() OVER)</p>
+<table border="1" style="width: 100%; border-collapse: collapse;">
+    <tr><th>Ранг</th><th>Студия</th><th>Средняя стоимость</th></tr>
+    {% for s in studio_ranking %}
+    <tr>
+        <td>{{ s.cost_rank }}</td>
+        <td>{{ s.name }}</td>
+        <td>{{ "%.2f"|format(s.avg_cost) if s.avg_cost else 'N/A' }} руб.</td>
+    </tr>
+    {% endfor %}
+</table>
+
+<h3>Объединенные события (UNION Logs и Payments)</h3>
+<p>Запрос из grouped_queries.sql (UNION)</p>
+<table border="1" style="width: 100%; border-collapse: collapse;">
+    <tr><th>Тип</th><th>Время события</th></tr>
+    {% for e in combined_events %}
+    <tr>
+        <td>{{ e.type }}</td>
+        <td>{{ e.event_time }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+<a href="/dashboard">Назад</a> | <a href="/reports">Отчеты</a>
+{% endblock %}

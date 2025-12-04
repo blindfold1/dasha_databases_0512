@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}Отчеты{% endblock %}
+{% block content %}
+<h2>Отчеты и аналитика</h2>
+
+<h3>Доходы по месяцам</h3>
+<table border="1" style="width: 100%; border-collapse: collapse;">
+    <tr><th>Месяц</th><th>Сумма</th></tr>
+    {% for row in income_by_month %}
+    <tr>
+        <td>{{ row.month.strftime('%Y-%m') if row.month else 'N/A' }}</td>
+        <td>{{ "%.2f"|format(row.total) if row.total else 0 }} руб.</td>
+    </tr>
+    {% endfor %}
+</table>
+
+<h3>Загрузка студий</h3>
+<table border="1" style="width: 100%; border-collapse: collapse;">
+    <tr><th>Студия</th><th>Количество бронирований</th></tr>
+    {% for row in studio_load %}
+    <tr>
+        <td>{{ row.studio_name }}</td>
+        <td>{{ row.booking_count }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+<h3>Средняя стоимость бронирования по студиям</h3>
+<table border="1" style="width: 100%; border-collapse: collapse;">
+    <tr><th>Студия</th><th>Средняя стоимость</th></tr>
+    {% for row in avg_costs %}
+    <tr>
+        <td>{{ row.name }}</td>
+        <td>{{ "%.2f"|format(row.avg_cost) if row.avg_cost else 0 }} руб.</td>
+    </tr>
+    {% endfor %}
+</table>
+
+<h3>Статистика по жанрам</h3>
+<table border="1" style="width: 100%; border-collapse: collapse;">
+    <tr><th>Жанр</th><th>Количество треков</th></tr>
+    {% for row in genre_stats %}
+    <tr>
+        <td>{{ row.genre }}</td>
+        <td>{{ row.track_count }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+<h3>Накопительный итог платежей (оконные функции)</h3>
+<table border="1" style="width: 100%; border-collapse: collapse;">
+    <tr><th>Пользователь</th><th>Сумма</th><th>Дата</th><th>Накопительный итог</th></tr>
+    {% for row in payment_totals %}
+    <tr>
+        <td>{{ row.email }}</td>
+        <td>{{ "%.2f"|format(row.amount) }} руб.</td>
+        <td>{{ row.payment_date }}</td>
+        <td>{{ "%.2f"|format(row.running_total) if row.running_total else 0 }} руб.</td>
+    </tr>
+    {% endfor %}
+</table>
+
+<a href="/dashboard">Назад</a> | <a href="/analytics">Расширенная аналитика</a>
+{% endblock %}

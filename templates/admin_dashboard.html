@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Дашборд Админа{% endblock %}
+{% block content %}
+<h2>Дашборд Администратора</h2>
+
+{% if stats %}
+<div style="display: flex; gap: 20px; margin-bottom: 20px;">
+    <div style="border: 1px solid #ccc; padding: 10px;">Пользователей: {{ stats.users_count }}</div>
+    <div style="border: 1px solid #ccc; padding: 10px;">Активных полисов: {{ stats.active_policies }}</div>
+    <div style="border: 1px solid #ccc; padding: 10px;">Выручка: {{ stats.total_revenue }} руб.</div>
+</div>
+{% endif %}
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin: 20px 0;">
+    <div style="border: 1px solid #ccc; padding: 15px; border-radius: 5px;">
+        <h3>Управление</h3>
+        <ul>
+            <li><a href="/users">Пользователи</a></li>
+            <li><a href="/products">Страховые продукты</a></li>
+            <li><a href="/policies">Полисы</a></li>
+            <li><a href="/claims">Страховые случаи</a></li>
+            <li><a href="/payments">Платежи</a></li>
+            <li><a href="/logs">Журнал действий</a></li>
+        </ul>
+    </div>
+</div>
+{% endblock %}

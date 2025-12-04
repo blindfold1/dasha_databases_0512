@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Вход{% endblock %}
+{% block content %}
+<h2>Вход в систему</h2>
+{% if error %}
+<div style="color: red; padding: 10px; background-color: #ffebee; border: 1px solid red; margin-bottom: 15px;">
+    {{ error }}
+</div>
+{% endif %}
+<form method="post" action="/login">
+    <label>Email: <input type="email" name="email" required></label><br>
+    <label>Пароль: <input type="password" name="password" required></label><br>
+    <button type="submit">Войти</button>
+</form>
+<a href="/register">Регистрация</a> | <a href="/recover">Восстановить пароль</a>
+{% endblock %}

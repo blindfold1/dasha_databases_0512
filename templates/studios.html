@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}{% if is_product %}Страховые продукты{% else %}Студии{% endif %}{% endblock %}
+{% block content %}
+<h2>{% if is_product %}Страховые продукты{% else %}Студии{% endif %}</h2>
+
+{% if is_product %}
+<table border="1" style="width: 100%; border-collapse: collapse;">
+    <tr>
+        <th>Название</th>
+        <th>Описание</th>
+        <th>Базовая цена</th>
+        <th>Покрытие</th>
+    </tr>
+    {% for s in studios %}
+    <tr>
+        <td>{{ s.name }}</td>
+        <td>{{ s.description }}</td>
+        <td>{{ s.base_price }} руб.</td>
+        <td>{{ s.coverage_description }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% else %}
+<p>Старый интерфейс студий скрыт.</p>
+{% endif %}
+{% endblock %}

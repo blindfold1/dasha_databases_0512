@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}{% if is_policy %}Полисы{% else %}Бронирования{% endif %}{% endblock %}
+{% block content %}
+<h2>{% if is_policy %}Полисы{% else %}Бронирования{% endif %}</h2>
+
+{% if is_policy %}
+<table border="1" style="width: 100%; border-collapse: collapse;">
+    <tr>
+        <th>Номер</th>
+        <th>Продукт</th>
+        <th>Клиент</th>
+        <th>Агент</th>
+        <th>Начало</th>
+        <th>Окончание</th>
+        <th>Премия</th>
+        <th>Статус</th>
+        {% if user.role_id in [1, 2] %}
+        <th>Действия</th>
+        {% endif %}
+    </tr>
+    {% for b in bookings %}
+    <tr>
+        <td>{{ b.policy_number }}</td>
+        <td>{{ b.product_name }}</td>
+        <td>{{ b.client_name or 'N/A' }}</td>
+        <td>{{ b.agent_name or 'N/A' }}</td>
+        <td>{{ b.start_date }}</td>
+        <td>{{ b.end_date }}</td>
+        <td>{{ b.premium_amount }} руб.</td>
+        <td>{{ b.status }}</td>
+        {% if user.role_id in [1, 2] %}
+        <td><a href="/policies/edit/{{ b.id }}">Редактировать</a></td>
+        {% endif %}
+    </tr>
+    {% endfor %}
+</table>
+{% else %}
+{# Старый код для совместимости или если нужно #}
+<p>Старый интерфейс бронирований скрыт.</p>
+{% endif %}
+{% endblock %}

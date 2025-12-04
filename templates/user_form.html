@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}{{ action }} пользователя{% endblock %}
+{% block content %}
+<h2>{{ action }} пользователя</h2>
+<form method="post" action="{% if edit_user %}/users/update/{{ edit_user.id }}{% else %}/users/create{% endif %}">
+    <label>Email: <input type="email" name="email" value="{{ edit_user.email if edit_user }}" required></label><br>
+    {% if not edit_user %}
+    <label>Пароль: <input type="password" name="password" required></label><br>
+    {% endif %}
+    <label>Имя: <input type="text" name="first_name" value="{{ edit_user.first_name if edit_user }}"></label><br>
+    <label>Фамилия: <input type="text" name="last_name" value="{{ edit_user.last_name if edit_user }}"></label><br>
+    <label>Роль: 
+        <select name="role_id">
+            <option value="1" {% if edit_user and edit_user.role_id == 1 %}selected{% endif %}>Администратор</option>
+            <option value="2" {% if edit_user and edit_user.role_id == 2 %}selected{% endif %}>Агент</option>
+            <option value="3" {% if edit_user and edit_user.role_id == 3 %}selected{% endif %}>Клиент</option>
+        </select>
+    </label><br>
+    <button type="submit">{{ action }}</button>
+</form>
+<a href="/users">Назад к списку</a>
+{% endblock %}

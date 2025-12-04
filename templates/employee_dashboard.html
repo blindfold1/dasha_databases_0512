@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Кабинет Агента{% endblock %}
+{% block content %}
+<h2>Кабинет Агента</h2>
+
+{% if stats %}
+<div style="margin-bottom: 20px;">
+    <h3>Мои продажи: {{ stats.my_sales }}</h3>
+</div>
+{% endif %}
+
+<ul>
+    <li><a href="/policies">Проданные полисы</a> (создание и редактирование)</li>
+    <li><a href="/claims">Страховые случаи</a> (просмотр и обработка)</li>
+    <li><a href="/products">Страховые продукты (каталог)</a></li>
+    <li><a href="/policies/create">Создать новый полис</a></li>
+</ul>
+{% endblock %}

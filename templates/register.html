@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Регистрация{% endblock %}
+{% block content %}
+<h2>Регистрация</h2>
+<form method="post" action="/register" style="max-width: 400px;">
+    <div style="margin-bottom: 10px;">
+        <label>Email: <br><input type="email" name="email" required style="width: 100%"></label>
+    </div>
+    <div style="margin-bottom: 10px;">
+        <label>Пароль: <br><input type="password" name="password" required style="width: 100%"></label>
+    </div>
+    <div style="margin-bottom: 10px;">
+        <label>Имя: <br><input type="text" name="first_name" required style="width: 100%"></label>
+    </div>
+    <div style="margin-bottom: 10px;">
+        <label>Фамилия: <br><input type="text" name="last_name" required style="width: 100%"></label>
+    </div>
+    <div style="margin-bottom: 10px;">
+        <label>Телефон: <br><input type="text" name="phone" placeholder="+375..." style="width: 100%"></label>
+    </div>
+    <div style="margin-bottom: 10px;">
+        <label>Дата рождения: <br><input type="date" name="birth_date" style="width: 100%"></label>
+    </div>
+    <div style="margin-bottom: 10px;">
+        <label>Номер паспорта: <br><input type="text" name="passport_number" style="width: 100%"></label>
+    </div>
+    <div style="margin-bottom: 10px;">
+        <label>Роль (1-Админ, 2-Агент, 3-Клиент): <br><input type="number" name="role_id" value="3" min="1" max="3" required style="width: 100%"></label>
+    </div>
+    <button type="submit" style="padding: 10px 20px;">Зарегистрироваться</button>
+</form>
+{% endblock %}
